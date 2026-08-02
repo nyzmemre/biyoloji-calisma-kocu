@@ -18,6 +18,7 @@ ve sınav sorularını **veritabanından** çeker, öğrencinin cevaplarını **
 Yanıtlar modelin kendi bilgisine değil, araçlardan dönen gerçek veriye dayanır.
 
 **Canlı demo:** https://huggingface.co/spaces/nyzmemre/biyoloji-calisma-kocu
+
 **Kaynak kod:** https://github.com/nyzmemre/biyoloji-calisma-kocu
 
 ## Senaryo
