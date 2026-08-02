@@ -78,7 +78,7 @@ kullanıcı mesajı
 | `koc/db.py` | Veritabanı bağlantısı ve sorgular |
 | `koc/llm/groq_backend.py` | Bulut backend (canlı demo) |
 | `koc/llm/ollama_backend.py` | Yerel backend, projenin kendi chat template'i ile |
-| `koc/chat_template.jinja` | Ödev 1'de yazılan özel Jinja2 chat template |
+| `koc/chat_template.jinja` | Bu proje için yazılan özel Jinja2 chat template |
 | `kurulum.py` | JSON kaynaklarından SQLite üretimi |
 
 ## Model ve iki backend
@@ -94,8 +94,8 @@ sohbet(messages, tools) -> {"content": str | None, "tool_calls": [...]}
 | `GroqBackend` | Llama 3.3 70B (açık kaynak, Groq altyapısı) | Sunucu tarafında — projenin şablonu devrede değil |
 | `OllamaBackend` | Gemma 4 (yerel, Ollama) | **Bu projede** — `koc/chat_template.jinja` ile |
 
-Canlı demo Groq kullanır (hız ve güvenilirlik). Yerel backend ise Ödev 1'de yazılan chat
-template'in gerçekten çalıştığının kanıtıdır: `messages` + `tools` listesi şablonla düz metne
+Canlı demo Groq kullanır (hız ve güvenilirlik). Yerel backend ise projenin kendi chat
+template'inin gerçekten çalıştığını gösterir: `messages` + `tools` listesi şablonla düz metne
 çevrilir ve Ollama'ya `raw=True` gönderilir, böylece Ollama'nın kendi şablonu devre dışı kalır.
 Modelin ürettiği Gemma DSL biçimindeki tool-call metni (`<|tool_call>call:ad{...}<tool_call|>`)
 `ollama_backend.py` içinde parse edilir.

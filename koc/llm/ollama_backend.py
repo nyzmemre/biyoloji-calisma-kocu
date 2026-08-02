@@ -6,7 +6,7 @@ Ollama'ya `raw=True` gönderilir; böylece Ollama'nın kendi şablonu devre dı�
 kalır. Modelin ürettiği Gemma DSL biçimindeki tool-call metni burada parse
 edilerek ajanın beklediği sözlüğe dönüştürülür.
 
-Bu dosya, Ödev 1'de yazılan şablonun gerçekten çalıştığının kanıtıdır.
+Bu dosya, projenin kendi chat template'inin gerçek bir modelde çalıştığının kanıtıdır.
 """
 
 from __future__ import annotations
