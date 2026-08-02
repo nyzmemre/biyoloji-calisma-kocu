@@ -17,7 +17,9 @@ Tool-calling destekli bir çalışma asistanı. Öğrenci sohbet eder; model ter
 ve sınav sorularını **veritabanından** çeker, öğrencinin cevaplarını **veritabanına yazar**.
 Yanıtlar modelin kendi bilgisine değil, araçlardan dönen gerçek veriye dayanır.
 
-**Canlı demo:** https://huggingface.co/spaces/nyzmemre/biyoloji-calisma-kocu
+**Canlı demo:** https://nyzmemre-biyoloji-calisma-kocu.hf.space
+
+**Space sayfası:** https://huggingface.co/spaces/nyzmemre/biyoloji-calisma-kocu
 
 **Kaynak kod:** https://github.com/nyzmemre/biyoloji-calisma-kocu
 
@@ -282,6 +284,10 @@ Modelin ürettiği ham çıktı — parse edilmeden önceki hâli:
 
 - Space ücretsiz donanımda çalıştığı için disk kalıcı değildir; Space yeniden başladığında
   `quiz_sonuclari` tablosu sıfırlanır. Terim ve soru tabloları `kurulum.py` ile yeniden üretilir.
+- Hugging Face'in ücretsiz katmanında Gradio uygulamaları yalnızca ZeroGPU donanımında
+  barındırılabiliyor. ZeroGPU başlangıçta en az bir `@spaces.GPU` fonksiyonu arar; bu uygulama
+  çıkarımı Groq API üzerinden yaptığı ve GPU kullanmadığı için `app.py` içinde yalnızca bu
+  koşulu karşılayan minimal bir fonksiyon bulunur.
 - Groq API anahtarı depoda tutulmaz; Space'te Secret, yerelde `.env` dosyası olarak verilir.
 - Chat template ayrıca kendi deposunda yayımlanmıştır:
   [gemma4-custom-chat-template](https://github.com/nyzmemre/gemma4-custom-chat-template)

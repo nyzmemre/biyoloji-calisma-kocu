@@ -15,6 +15,21 @@ import gradio as gr
 from koc.ajan import Koc, kaydi_bicimlendir
 from koc.db import VERITABANI, baglan, semayi_kur
 
+# HF Space'in ücretsiz katmanında Gradio uygulamaları yalnızca ZeroGPU donanımında
+# barındırılabiliyor ve ZeroGPU başlangıçta en az bir @spaces.GPU fonksiyonu arıyor.
+# Bu uygulama çıkarımı Groq API üzerinden yaptığı için GPU kullanmaz; aşağıdaki
+# fonksiyon sadece platformun bu koşulunu karşılar. Yerel çalıştırmada `spaces`
+# paketi kurulu olmayabilir, bu yüzden içe aktarma isteğe bağlıdır.
+try:
+    import spaces
+
+    @spaces.GPU(duration=1)
+    def _zerogpu_kaydi():
+        return "ok"
+
+except ImportError:
+    pass
+
 BEKLEME_METNI = "⋯ düşünüyorum, araçları çağırıyorum"
 
 # Şeffaflık panelindeki ham prompt ve JSON blokları uzun satırlar içeriyor.
